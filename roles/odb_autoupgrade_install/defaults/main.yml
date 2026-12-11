@@ -14,8 +14,8 @@
 # ------------------------------------------------------------------------------
 
 # Engine release
-odb_autoupgrade_install_version: "0.6.0"
-odb_autoupgrade_install_sha256: f842d10c770d9dcc53de90406c54925c626b227b1e23315d96630842176f2c52
+odb_autoupgrade_install_version: "0.6.4"
+odb_autoupgrade_install_sha256: 6da75fd5cd90f30f356ad78664eee64c7de60c970700ef88eed12deffc45c09e
 odb_autoupgrade_install_url: >-
   https://github.com/oehrlis/odb_autoupgrade/releases/download/v{{ odb_autoupgrade_install_version
   }}/odb_autoupgrade-{{ odb_autoupgrade_install_version }}.tar.gz
@@ -30,7 +30,8 @@ odb_autoupgrade_install_dist_dir: "{{ oradba_oracle_base }}/local/.dist"
 
 # Runtime dependencies: Java 8 or 11 for AutoUpgrade, expect for the keystore
 # console, gettext (envsubst) for the config rendering, acl for become_user to
-# the unprivileged owner. Empty list = skip.
+# the unprivileged owner, zip and unzip for create_home (AutoUpgrade checks
+# both, the engine stops before the run since 0.6.2). Empty list = skip.
 odb_autoupgrade_install_packages:
   - java-11-openjdk-headless
   - expect
@@ -38,6 +39,7 @@ odb_autoupgrade_install_packages:
   - acl
   - tar
   - gzip
+  - zip
   - unzip
   - curl
 
