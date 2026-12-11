@@ -3,6 +3,21 @@
 All notable changes to the collection `oradba.automation` are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [0.2.1] - unreleased
+
+### Changed
+
+- Role `odb_autoupgrade_install`: engine pinned to 0.6.4 (was 0.6.0), sha256 of the published release asset. The
+  engine fixes since 0.6.0: gettext/envsubst prerequisite (#5), `--dry-run` prints the rendered config (#6),
+  `au_gen_config.sh --groups-standard` renders the group lines (#7), keystore without TTY (0.6.2, 0.6.3),
+  `AU_PATCH` validated only in patch modes (0.6.4).
+- Molecule verify expects engine 0.6.4.
+
+### Fixed
+
+- Role `odb_autoupgrade_install`: package `zip` added. AutoUpgrade `create_home` needs `zip` and `unzip`; engine
+  0.6.4 stops before the run without it (`'zip' not found`), so `home_create` failed on a host without `zip`.
+
 ## [0.2.0] - 2026-10-12
 
 Patch apply. The switch and rollback roles have **not yet run against a real database**; molecule covers their

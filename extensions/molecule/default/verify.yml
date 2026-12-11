@@ -63,10 +63,10 @@
         src: "{{ verify_base }}/VERSION"
       register: verify_version
 
-    - name: Assert engine 0.6.0 and a jar are installed
+    - name: Assert engine 0.6.4 and a jar are installed
       ansible.builtin.assert:
         that:
-          - verify_version.content | b64decode | trim == '0.6.0'
+          - verify_version.content | b64decode | trim == '0.6.4'
 
     - name: Assert no keystore was written by the dry run
       ansible.builtin.stat:
