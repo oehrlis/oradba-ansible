@@ -17,8 +17,13 @@ __pycache__/
 .claude/worktrees/
 .github/copilot-instructions.md
 # Local working material - never commit
-/tasks/
+# tasks is a symlink into the private worknotes checkout: pattern without
+# trailing slash, otherwise the symlink is not matched; anchored, because
+# roles/*/tasks/ must stay tracked
+/tasks
 /ref/
+CLAUDE.local.md
+.claude/aitk.toml
 # Site data never belongs here (maintenance rule 8)
 /inventory/
 *.vault.yml
