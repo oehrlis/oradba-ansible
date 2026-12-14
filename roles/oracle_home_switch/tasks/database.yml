@@ -105,7 +105,8 @@
              'AU_SOURCE_HOME': oracle_home_switch_before.home,
              'AU_TARGET_HOME': oracle_home_switch_target,
              'AU_DOWNLOAD_FOLDER': oracle_home_switch_folder,
-             'AU_PROFILE_DIR': oracle_home_switch_profile_dir}) }}
+             'AU_PROFILE_DIR': oracle_home_switch_profile_dir,
+             'AU_RESTORATION': oracle_home_switch_restoration}) }}
       register: oracle_home_switch_deploy
       changed_when: not oracle_home_switch_dry_run | bool
       async: "{{ oracle_home_switch_async_timeout }}"

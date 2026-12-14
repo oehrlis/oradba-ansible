@@ -61,8 +61,8 @@ of the standby (apply and monitoring scripts), Data Guard switchover.
    before the deploy, so a failed deploy can be rolled back.
 3. Listeners stopped in the source home (`oracle_home_switch_listeners`).
 4. `au_run.sh --profile <profile> -config etc/au_patch.cfg -patch -mode deploy` with `AU_SID`, `AU_SOURCE_HOME`,
-   `AU_TARGET_HOME`. AutoUpgrade creates the guaranteed restore point, restarts the database from the target home,
-   updates oratab and runs datapatch on the primary.
+   `AU_TARGET_HOME` and `AU_RESTORATION`. AutoUpgrade creates the guaranteed restore point (unless restoration is
+   `NO`), restarts the database from the target home, updates oratab and runs datapatch on the primary.
 5. Network files copied from `<source home>/network/admin` when there is no central `TNS_ADMIN` (existing files in
    the target home are kept); oratab checked; listeners started from the target home.
 6. Standby: managed recovery started when it is not running and the broker is not active.
@@ -91,6 +91,17 @@ ansible-playbook -i inventory oradba.automation.patch_rollback -e oracle_home_ro
   MOS 1265700.1 (Standby-First Patch Apply) for your patch before a Data Guard rollback.
 - The restore point stays until it is dropped; AutoUpgrade `drop_grp_after_patching` is not set by the collection.
   Drop it after the window, otherwise the fast recovery area fills.
+
+## Standard Edition 2
+
+SE2 has no Flashback Database and therefore no guaranteed restore point. Set `oradba_patch_restoration: "NO"`
+(group_vars of the SE2 hosts):
+
+- the engine renders `patch1.restoration=no` for deploy and analyze (`AU_RESTORATION`, engine 0.6.5 or newer)
+- `autoupgrade_preflight` no longer requires ARCHIVELOG (`autoupgrade_preflight_require_archivelog` follows the
+  restoration value)
+- rollback only with `oracle_home_rollback_mode=home`; mode `restore` stops, because there is no restore point
+- take a backup before the window - it is the fallback when the home rollback fails
 
 ## Known Gaps (v0.2.0)
 
