@@ -38,15 +38,15 @@ From a GitHub release (tarball plus sha256, pinned in `requirements.yml`):
 ```yaml
 # requirements.yml
 collections:
-  - name: https://github.com/oehrlis/oradba-ansible/releases/download/v0.2.0/oradba-automation-0.2.0.tar.gz
+  - name: https://github.com/oehrlis/oradba-ansible/releases/download/v0.2.1/oradba-automation-0.2.1.tar.gz
     type: url
 ```
 
 ```bash
-curl -sLO https://github.com/oehrlis/oradba-ansible/releases/download/v0.2.0/oradba-automation-0.2.0.tar.gz.sha256
-curl -sLO https://github.com/oehrlis/oradba-ansible/releases/download/v0.2.0/oradba-automation-0.2.0.tar.gz
-shasum -a 256 -c oradba-automation-0.2.0.tar.gz.sha256
-ansible-galaxy collection install oradba-automation-0.2.0.tar.gz
+curl -sLO https://github.com/oehrlis/oradba-ansible/releases/download/v0.2.1/oradba-automation-0.2.1.tar.gz.sha256
+curl -sLO https://github.com/oehrlis/oradba-ansible/releases/download/v0.2.1/oradba-automation-0.2.1.tar.gz
+shasum -a 256 -c oradba-automation-0.2.1.tar.gz.sha256
+ansible-galaxy collection install oradba-automation-0.2.1.tar.gz
 ```
 
 Galaxy publication is planned later.

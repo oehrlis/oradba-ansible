@@ -49,6 +49,11 @@ argument_specs:
       oracle_home_switch_max_new_invalid:
         type: int
         description: Tolerated new invalid objects after the switch compared to the state before.
+      oracle_home_switch_restoration:
+        type: str
+        description: Guaranteed restore point of the deploy (AU_RESTORATION) - empty keeps the AutoUpgrade
+          default, NO for Standard Edition 2.
+        choices: ['', 'YES', 'NO']
       oracle_home_switch_environment:
         type: dict
         description: Extra caller environment for the engine; no secrets.

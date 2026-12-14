@@ -14,8 +14,8 @@
 # ------------------------------------------------------------------------------
 
 # Engine release
-odb_autoupgrade_install_version: "0.6.4"
-odb_autoupgrade_install_sha256: 6da75fd5cd90f30f356ad78664eee64c7de60c970700ef88eed12deffc45c09e
+odb_autoupgrade_install_version: "0.6.5"
+odb_autoupgrade_install_sha256: c9c9fd7432b1efbe4cdd7c0afff0412aa8c1c0cf6d6a6e012a5bce19fc1cbba7
 odb_autoupgrade_install_url: >-
   https://github.com/oehrlis/odb_autoupgrade/releases/download/v{{ odb_autoupgrade_install_version
   }}/odb_autoupgrade-{{ odb_autoupgrade_install_version }}.tar.gz

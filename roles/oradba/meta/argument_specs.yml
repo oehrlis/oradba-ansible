@@ -59,3 +59,10 @@ argument_specs:
         type: str
         description: Target Oracle Home of the patch; empty derives it from patches_info.json of the profile
           folder.
+      oradba_patch_restoration:
+        type: raw
+        description: Guaranteed restore point of the deploy (engine AU_RESTORATION) - empty keeps the
+          AutoUpgrade default, NO for Standard Edition 2. YES/NO as string or boolean.
+      oradba_patch_restoration_au:
+        type: str
+        description: Derived from oradba_patch_restoration (empty, YES or NO); do not set.

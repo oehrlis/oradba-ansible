@@ -86,7 +86,8 @@
              'AU_SOURCE_HOME': oradba_db_state.home,
              'AU_TARGET_HOME': oradba_target_home,
              'AU_DOWNLOAD_FOLDER': autoupgrade_preflight_folder,
-             'AU_PROFILE_DIR': autoupgrade_preflight_profile_dir}) }}
+             'AU_PROFILE_DIR': autoupgrade_preflight_profile_dir,
+             'AU_RESTORATION': autoupgrade_preflight_restoration}) }}
       register: autoupgrade_preflight_analyze_run
       changed_when: false
       failed_when: false

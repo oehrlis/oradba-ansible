@@ -39,6 +39,9 @@ oracle_home_switch_tns_admin: ""
 oracle_home_switch_manage_apply: true
 # Tolerated new invalid objects after the switch (delta to the baseline)
 oracle_home_switch_max_new_invalid: 0
+# Guaranteed restore point of the deploy (AU_RESTORATION): "", YES or NO;
+# NO for Standard Edition 2 - then patch_rollback has only mode home
+oracle_home_switch_restoration: "{{ oradba_patch_restoration_au }}"
 # Extra caller environment for the engine, no secrets
 oracle_home_switch_environment: {}
 # Pass --dry-run to au_run.sh: no database is touched, post checks are skipped

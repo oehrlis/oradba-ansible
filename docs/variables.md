@@ -25,6 +25,7 @@ variables are documented in each role README and in its `meta/argument_specs.yml
 | `oradba_oracle_home_prefix` | `product` | Oracle Home naming `${ORACLE_BASE}/product/<version>` |
 | `oradba_patch_profile` | `recommended` | Profile shared by download and create_home |
 | `oradba_patch_profile_dir` | `<engine>/profiles` | Site profiles (`AU_PROFILE_DIR`) |
+| `oradba_patch_restoration` | `""` | Restore point of the deploy (engine `AU_RESTORATION`): empty = AutoUpgrade default, `NO` for Standard Edition 2 |
 <!-- markdownlint-restore -->
 
 Paths derive from each other: changing `oradba_oracle_root` moves `ORACLE_BASE`, the inventory and the engine with

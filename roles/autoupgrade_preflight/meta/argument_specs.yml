@@ -40,9 +40,14 @@ argument_specs:
       autoupgrade_preflight_connectivity:
         type: bool
         description: Check MOS connectivity with au_check_connectivity.sh (download hosts).
+      autoupgrade_preflight_restoration:
+        type: str
+        description: Restore point of the deploy, passed to analyze as AU_RESTORATION (empty, YES or NO).
+        choices: ['', 'YES', 'NO']
       autoupgrade_preflight_require_archivelog:
         type: bool
-        description: Require ARCHIVELOG, which the deploy restore point needs.
+        description: Require ARCHIVELOG, which the deploy restore point needs; default false when restoration
+          is NO.
       autoupgrade_preflight_dry_run:
         type: bool
         description: Pass --dry-run to au_run.sh for the analyze step.

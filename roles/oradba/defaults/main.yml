@@ -74,3 +74,13 @@ oradba_patch_profile_dir: "{{ oradba_autoupgrade_base }}/profiles"
 # host_vars - a site list, never in this repository.
 oradba_patch_databases: []
 oradba_patch_target_home: ""
+
+# Guaranteed restore point of the deploy (AutoUpgrade restoration, engine
+# AU_RESTORATION): "" keeps the AutoUpgrade default; NO for Standard Edition 2,
+# which has no Flashback Database. An unquoted YAML NO is a boolean - both work.
+oradba_patch_restoration: ""
+# Normalised for the engine: "", YES or NO (anything else stops the engine)
+oradba_patch_restoration_au: >-
+  {{ 'NO' if oradba_patch_restoration is sameas false
+     else 'YES' if oradba_patch_restoration is sameas true
+     else oradba_patch_restoration | string | upper }}
